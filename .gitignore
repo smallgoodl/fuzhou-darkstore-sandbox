@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+data/amap_live_snapshot.json
+data/custom_sites.json
+data/*.tmp
+data/*.lock
+docs/*.mp4

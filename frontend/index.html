@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>榕仓智选 · 福州前置仓空间决策指挥舱</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/frontend/styles.css">
+<script defer src="/frontend/js/api.js"></script>
+<script defer src="/frontend/js/charts.js"></script>
+<script defer src="/frontend/js/map_engine.js"></script>
+<script defer src="/frontend/js/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 38" width="36" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 2 33 10.5V27L18 36 3 27V10.5Z M3 11l15 9 15-9M18 20v16M10 15l15-9M10 16v7l8 5 8-5v-7"/></svg>榕仓智选</div>
+  <div id="source" role="group" aria-label="数据源">
+    <button data-mode="live_amap" aria-pressed="false" title="高德实时采集快照"><i class="dot"></i>高德实时</button>
+    <button data-mode="demo_snapshot" aria-pressed="false" title="跨江压测基准"><i class="dot"></i>压测基准</button>
+  </div>
+  <div class="global">
+    <div class="ctrl"><b>履约 SLA</b><div class="seg" id="sla"><button>15m</button><button>20m</button><button class="on">25m</button><button>30m</button><button>35m</button></div></div>
+    <div class="seg" id="basis"><button class="on" title="净增量（扣蚕食）">净增量</button><button>账面口径</button></div>
+    <button id="storm" role="switch" aria-checked="false"><span data-icon="storm"></span>台风压测<i class="switch"></i></button>
+  </div>
+  <button data-action="config" title="高德能力配置"><i class="dot"></i>高德配置</button>
+  <button id="theme" title="切换亮暗主题" data-icon="sun"></button>
+  <button id="export" class="primary"><span data-icon="download"></span>导出立项报告</button>
+</header>
+<main>
+  <aside>
+    <div class="leftHead">
+      <div class="row"><h2><span data-icon="warehouse"></span>候选仓排序 <small id="count"></small></h2><span class="muted" data-icon="sort">综合评分</span></div>
+      <form id="search"><label><button title="搜索福州地址" data-icon="search"></button><input id="address" required maxlength="200" list="landmarks" placeholder="搜索福州地址或地标" aria-label="福州地址"></label>
+      <datalist id="landmarks"><option>烟台山</option><option>海峡奥体</option><option>五四北泰禾</option><option>马尾罗星塔</option></datalist>
+      <button id="pick" type="button" data-icon="pin">点图选址</button></form>
+    </div>
+    <div id="list">正在读取福州空间快照…</div>
+    <details id="weights"><summary data-icon="sliders">四维评分权重</summary><div id="weightInputs"></div></details>
+  </aside>
+  <section id="stage" aria-label="福州空间地图">
+    <div id="amap" hidden></div><div id="vector"></div>
+    <div id="stories" class="glass"><button>① 东二环最优解</button><button>② 金山蚕食反转</button><button>③ 乌龙江跨江盲区</button><button>④ 台风压力试金石</button></div>
+    <div class="mapHead"><div><strong data-icon="pin">福州市</strong><span id="weather"></span></div><button id="engine" class="glass" data-icon="map" title="切换至高德 JS API 2.0">内置矢量</button></div>
+    <div id="insight" class="glass" hidden></div>
+    <div id="diagnose" class="glass" hidden></div>
+    <details id="layers" class="glass" open><summary data-icon="layers">地图图层</summary><div id="layerInputs"></div></details>
+    <div class="mapTools glass"><button id="plus" title="放大">+</button><button id="minus" title="缩小">−</button><button id="city" data-icon="fit" title="全城视野"></button><button id="focus" data-icon="target" title="聚焦当前仓"></button></div>
+    <div class="mapFoot"><span id="scale"></span><span id="coords"></span></div>
+  </section>
+  <article>
+    <div class="row rightHead"><h2 id="current">经营分析</h2><button id="wide" data-icon="wide">宽屏深研</button></div>
+    <nav id="tabs"><button class="on" data-icon="chart">UE 风险</button><button data-icon="pk">PK 排班</button><button data-icon="grid">多仓优化</button><button data-icon="ai">AI 总监</button><button data-icon="link">高德 MCP</button></nav>
+    <div id="workspace">
+      <section id="uePane">
+        <div id="kpi"></div>
+        <details id="parameters"><summary data-icon="sliders">经营参数沙盘 <small id="changes"></small></summary><div id="params"></div><button id="reset">恢复当前仓默认参数</button><p>参数覆盖同步用于各仓测算，未调整的字段沿用各仓基准。</p></details>
+        <div id="financial"></div>
+      </section>
+      <section hidden id="pkPane">
+        <div class="row pk"><select id="a" aria-label="仓 A"></select><button id="swap" data-icon="swap" title="互换"></button><select id="b" aria-label="仓 B"></select></div>
+        <div id="compare"></div><div id="hourly"></div>
+      </section>
+      <section hidden id="optPane">
+        <div class="box"><h3 data-icon="grid">组合约束与目标</h3>
+        <div class="row">目标开仓数<select id="stores"><option>1</option><option selected>2</option><option>3</option></select><select id="exact"><option>精确开仓</option><option>数量上限</option></select></div>
+        <div id="constraints"></div><button class="primary full" id="solve">运行 CP-SAT 整数规划求解</button></div><div id="solution"></div>
+      </section>
+      <section hidden id="aiPane"><h3 data-icon="ai">AI 空间决策总监</h3><div id="questions"></div><div id="chat"></div>
+        <form id="ask"><textarea id="question" required maxlength="3000" placeholder="输入经营问题，按 Enter 发送…" aria-label="经营问题"></textarea><button class="primary" data-icon="send" title="发送"></button></form>
+      </section>
+      <section hidden id="monitor"><div class="actions"><button data-action="config">配置 Key 与模型</button><button data-action="test">MCP 握手探活</button><button data-action="sync">同步高德数据</button></div>
+        <div id="probe"></div><div id="matrix"></div>
+        <div class="row"><h3 id="logTitle">请求审计</h3><button id="refresh" data-icon="refresh">刷新</button></div>
+        <div class="actions"><button id="copy">复制第四章 Markdown</button><button id="auditDownload" data-icon="download">下载能力清单</button></div><div id="logs"></div>
+      </section>
+    </div>
+  </article>
+</main>
+<dialog id="config"><div class="row"><h2 data-icon="settings">高德开放平台 &amp; AI 模型配置中心</h2><button data-close>×</button></div>
+  <form id="settings" autocomplete="off">
+    <h3>01　高德 Web 服务</h3><input name="key" type="password" placeholder="AMAP_WEB_KEY" autocomplete="new-password">
+    <label><input type="checkbox" name="prefer_mcp" checked>优先使用高德远程 MCP（Streamable HTTP）</label>
+    <h3>02　JS API 2.0 真地图</h3><div class="pair"><input name="js_key" type="password" placeholder="AMAP_JS_KEY"><input name="js_security_code" type="password" placeholder="securityJsCode"></div>
+    <p>① 登录 <a href="https://console.amap.com/" target="_blank" rel="noopener">console.amap.com</a> 创建应用　② 添加 Web 服务 Key　③ 添加 Web 端 JS API Key 和安全密钥。免费额度以控制台为准。</p>
+    <h3>03　大模型综述（可选）</h3><input type="password" name="llm_api_key" placeholder="LLM_API_KEY">
+    <div class="pair"><input name="llm_base_url" type="url" placeholder="LLM_BASE_URL"><input name="llm_model" placeholder="LLM_MODEL"></div>
+    <p>仅当前进程有效。留空保留已配置项，更换模型服务地址时请同时填写对应令牌。探活和同步使用已保存配置，同步会调用高德服务并更新本地快照。</p>
+    <div id="configStatus"></div><div class="actions"><button class="primary">保存运行时配置</button><button type="button" data-action="test">MCP 探活测试</button><button type="button" data-action="sync">同步福州高德数据</button></div>
+  </form>
+</dialog>
+<dialog id="custom"><div class="row"><h2 data-icon="pin">新增候选仓</h2><button data-close>×</button></div>
+  <form id="newSite"><p id="location"></p><label>候选仓名<input name="name" required maxlength="80"></label>
+    <div class="pair"><label>面积（㎡）<input name="area_sqm" type="number" min="1" value="360" required></label><label>月租（元/㎡）<input name="rent_per_sqm_month" type="number" min="0" step=".01" value="58" required></label></div>
+    <label><input type="checkbox" name="use_live_amap">调用高德实时测算（需要 Web Key）</label><button class="primary full">添加并测算</button>
+  </form>
+</dialog>
+<dialog id="report"><div class="row"><h2 data-icon="chart">开仓立项经营评审报告</h2><button data-close>×</button></div>
+  <div class="actions"><button class="primary" id="print">打印 / 另存为 PDF</button><button id="htmlFile">下载 HTML 研报</button><button id="mdFile">下载 Markdown 源码</button></div>
+  <iframe id="preview" sandbox="allow-same-origin allow-modals" title="A4 报告预览"></iframe>
+</dialog>
+<div id="tip" class="glass" hidden></div><div id="toast" role="status" hidden></div>
+<noscript>请启用 JavaScript 以加载指挥舱。</noscript>
+</body></html>

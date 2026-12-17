@@ -1,0 +1,4072 @@
+{
+  "data_mode": "demo_snapshot",
+  "crs": "GCJ-02",
+  "geometry_source": "simplified_reference",
+  "order_unit": "单/日",
+  "provenance": "候选仓和总仓按指定坐标。公开高德地点仅为片区锚点，河道、桥位和路线均为示意。社区日单为本品牌前置仓预计可承接的日均有效订单，已折算即时零售渗透率与多平台份额，尚未扣老仓分流。净增量基准按老仓 3 km 覆盖重叠率的 95%（金山、宝龙）或 50%（东二环、高新）估算分流率。仓内固定成本默认 72,000 元/月，含店长、仓管、理货和生鲜分拣底薪、冷库冷链电费、设备折旧摊销及杂费，租金和干线另计。需求、成本、竞品与老仓均为演示假设，未经企业流水验证。",
+  "sites": [
+    {
+      "name": "仓山·金山浦上工业园非临街仓",
+      "lng": 119.274,
+      "lat": 26.04,
+      "id": "site_jinshan",
+      "address": "福州市仓山区金山工业集中区浦上园区",
+      "positioning": "成熟中产住宅密集型",
+      "area_sqm": 360,
+      "rent_per_sqm_month": 58,
+      "capex_wan": 52,
+      "truck_access_score": 92,
+      "truck_note": "非临街园区，4.2m厢货装卸顺畅",
+      "avg_ticket_yuan": 56,
+      "source": "user_scenario",
+      "replenishment": {
+        "distance_m": 11400,
+        "duration_min": 21,
+        "source": "demo_estimate"
+      },
+      "cannibalization_deduction_pct": 28.774706605183162
+    },
+    {
+      "name": "台江·工业路宝龙后街仓",
+      "lng": 119.298,
+      "lat": 26.062,
+      "id": "site_baolong",
+      "address": "福州市台江区工业路宝龙万象后街园区",
+      "positioning": "高密度老城核心混合型",
+      "area_sqm": 320,
+      "rent_per_sqm_month": 96,
+      "capex_wan": 68,
+      "truck_access_score": 64,
+      "truck_note": "主城拥堵，限行窗口短、装卸位紧张",
+      "avg_ticket_yuan": 62,
+      "source": "user_scenario",
+      "replenishment": {
+        "distance_m": 16200,
+        "duration_min": 32,
+        "source": "demo_estimate"
+      },
+      "cannibalization_deduction_pct": 34.49208477083763
+    },
+    {
+      "name": "晋安·东二环泰禾/晋安湖仓",
+      "lng": 119.335,
+      "lat": 26.092,
+      "id": "site_dongerhuan",
+      "address": "福州市晋安区东二环岳峰/晋安湖片区非临街底商园区",
+      "positioning": "新中产增量洼地型",
+      "area_sqm": 360,
+      "rent_per_sqm_month": 66,
+      "capex_wan": 55,
+      "truck_access_score": 86,
+      "truck_note": "近快速路，4.2m货车夜间进出较顺",
+      "avg_ticket_yuan": 57,
+      "source": "user_scenario",
+      "replenishment": {
+        "distance_m": 21400,
+        "duration_min": 34,
+        "source": "demo_estimate"
+      }
+    },
+    {
+      "name": "闽侯·高新区浦上大桥西园区仓",
+      "lng": 119.223,
+      "lat": 26.035,
+      "id": "site_gaoxin",
+      "address": "福州市闽侯县高新区高新大道浦上大桥西侧产业园",
+      "positioning": "低成本产业园+跨江隔断博弈型",
+      "area_sqm": 380,
+      "rent_per_sqm_month": 42,
+      "capex_wan": 46,
+      "truck_access_score": 96,
+      "truck_note": "园区大院装卸方便，需核查乌龙江东岸时效",
+      "avg_ticket_yuan": 52,
+      "source": "user_scenario",
+      "replenishment": {
+        "distance_m": 13100,
+        "duration_min": 23,
+        "source": "demo_estimate"
+      }
+    }
+  ],
+  "hub": {
+    "name": "海峡农副产品物流中心（福州南通生鲜大仓）",
+    "lng": 119.28,
+    "lat": 25.963,
+    "address": "福州市闽侯县南通镇海峡农副产品物流中心"
+  },
+  "bridges": [
+    {
+      "name": "洪山桥",
+      "lng": 119.248,
+      "lat": 26.078,
+      "peak_note": "上下桥匝道和非机动车等待"
+    },
+    {
+      "name": "金山大桥",
+      "lng": 119.266,
+      "lat": 26.062,
+      "peak_note": "金山大道桥头汇流绕行"
+    },
+    {
+      "name": "尤溪洲大桥",
+      "lng": 119.2875,
+      "lat": 26.0494,
+      "peak_note": "工业路方向高峰桥头排队"
+    },
+    {
+      "name": "解放大桥",
+      "lng": 119.3132,
+      "lat": 26.0471,
+      "peak_note": "中洲岛两端路口慢行"
+    },
+    {
+      "name": "鼓山大桥",
+      "lng": 119.354531,
+      "lat": 26.036777,
+      "peak_note": "桥头立交需核实慢行通行条件"
+    },
+    {
+      "name": "橘园洲大桥",
+      "lng": 119.231,
+      "lat": 26.051,
+      "peak_note": "大学城通勤潮叠加"
+    },
+    {
+      "name": "浦上大桥",
+      "lng": 119.231,
+      "lat": 26.023,
+      "peak_note": "高新大道及东岸接线需折返"
+    },
+    {
+      "name": "湾边大桥",
+      "lng": 119.263,
+      "lat": 25.992,
+      "peak_note": "快速通道需核实非机动车通行"
+    },
+    {
+      "name": "螺洲大桥",
+      "lng": 119.35,
+      "lat": 25.984,
+      "peak_note": "桥头引道长，慢行路径待核"
+    }
+  ],
+  "rivers": [
+    {
+      "id": "minjiang",
+      "name": "闽江",
+      "polyline": [
+        [
+          119.232,
+          26.096
+        ],
+        [
+          119.248,
+          26.078
+        ],
+        [
+          119.259,
+          26.069
+        ],
+        [
+          119.266,
+          26.062
+        ],
+        [
+          119.277,
+          26.054
+        ],
+        [
+          119.2875,
+          26.0494
+        ],
+        [
+          119.299,
+          26.045
+        ],
+        [
+          119.3132,
+          26.0471
+        ],
+        [
+          119.332,
+          26.045
+        ],
+        [
+          119.354531,
+          26.036777
+        ],
+        [
+          119.381,
+          26.056
+        ]
+      ]
+    },
+    {
+      "id": "wulongjiang",
+      "name": "乌龙江",
+      "polyline": [
+        [
+          119.212,
+          26.081
+        ],
+        [
+          119.231,
+          26.051
+        ],
+        [
+          119.235,
+          26.041
+        ],
+        [
+          119.231,
+          26.023
+        ],
+        [
+          119.247,
+          26.012
+        ],
+        [
+          119.263,
+          25.992
+        ],
+        [
+          119.293,
+          25.989
+        ],
+        [
+          119.321,
+          25.979
+        ],
+        [
+          119.35,
+          25.984
+        ],
+        [
+          119.371,
+          25.993
+        ]
+      ]
+    }
+  ],
+  "communities": [
+    {
+      "name": "仓山万达广场商住区",
+      "lng": 119.273854,
+      "lat": 26.035858,
+      "id": "c001",
+      "daily_orders": 111,
+      "reference_poi": "万达广场(福州仓山店)",
+      "source_url": "https://www.amap.com/place/B024F063AL",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "仓山万达SOHO区",
+      "lng": 119.275959,
+      "lat": 26.038483,
+      "id": "c003",
+      "daily_orders": 80,
+      "reference_poi": "仓山万达广场SOHO区(东北门)",
+      "source_url": "https://www.amap.com/place/B0FFK1WMT3",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "远洋德呈乐堤港片区",
+      "lng": 119.279601,
+      "lat": 26.042039,
+      "id": "c007",
+      "daily_orders": 88,
+      "reference_poi": "福州远洋德呈乐堤港地面停车场(出口)",
+      "source_url": "https://www.amap.com/place/B0GKVZ343E",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "仓山万达爱琴海周边",
+      "lng": 119.276992,
+      "lat": 26.046708,
+      "id": "c008",
+      "daily_orders": 87,
+      "reference_poi": "天悦会温泉酒店(福州仓山万达广场爱琴海购物广场店)",
+      "source_url": "https://www.amap.com/place/B0FFFXZCH1",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "金山碧水·中庚城片区",
+      "lng": 119.257372,
+      "lat": 26.039893,
+      "id": "c118",
+      "daily_orders": 117,
+      "reference_poi": "金山碧水(公交站)(福州市仓山区)地址路线导航-高德地图",
+      "source_url": "https://ditu.amap.com/place/BV10209274",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "融侨水乡片区",
+      "lng": 119.271097,
+      "lat": 26.053393,
+      "id": "c119",
+      "daily_orders": 80,
+      "reference_poi": "福州融侨水乡皇冠假日酒店",
+      "source_url": "https://ditu.amap.com/place/B024F05CED",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "融侨外滩片区",
+      "lng": 119.280681,
+      "lat": 26.049368,
+      "id": "c107",
+      "daily_orders": 84,
+      "reference_poi": "寰映影城(福州融侨店)",
+      "source_url": "https://www.amap.com/place/B0HBBC7IDD",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "融信西班牙",
+      "lng": 119.282336,
+      "lat": 26.032879,
+      "id": "c015",
+      "daily_orders": 101,
+      "reference_poi": "融信·西班牙",
+      "source_url": "https://www.amap.com/place/B024F056EK",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "江南水都中学片区",
+      "lng": 119.283734,
+      "lat": 26.041368,
+      "id": "c016",
+      "daily_orders": 89,
+      "reference_poi": "福州江南水都中学",
+      "source_url": "https://www.amap.com/place/B024F05O5F",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "中天金海岸",
+      "lng": 119.242693,
+      "lat": 26.036748,
+      "id": "c010",
+      "daily_orders": 98,
+      "reference_poi": "中天金海岸(公交站)(福州市仓山区)地址路线导航-Amap",
+      "source_url": "https://www.amap.com/place/BV11169406",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "新榕金城湾",
+      "lng": 119.241787,
+      "lat": 26.048661,
+      "id": "c014",
+      "daily_orders": 82,
+      "reference_poi": "新榕金城湾",
+      "source_url": "https://www.amap.com/place/B024F0XWXC",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "金山橘园洲工业园",
+      "lng": 119.242064,
+      "lat": 26.051564,
+      "id": "c011",
+      "daily_orders": 82,
+      "reference_poi": "金山橘园洲工业园",
+      "source_url": "https://www.amap.com/place/B024F059EA",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "融信宽域",
+      "lng": 119.245922,
+      "lat": 26.054515,
+      "id": "c009",
+      "daily_orders": 98,
+      "reference_poi": "融信宽域",
+      "source_url": "https://www.amap.com/place/B024F061I9",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "融侨中心",
+      "lng": 119.27758,
+      "lat": 26.059947,
+      "id": "c000",
+      "daily_orders": 74,
+      "reference_poi": "融侨中心",
+      "source_url": "https://www.amap.com/place/B024F0ZTT9",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "福建广播电视中心",
+      "lng": 119.287664,
+      "lat": 26.054811,
+      "id": "c128",
+      "daily_orders": 68,
+      "reference_poi": "福建广播电视中心",
+      "source_url": "https://ditu.amap.com/place/B024F05NMO",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "融侨锦江",
+      "lng": 119.26913,
+      "lat": 26.068675,
+      "id": "c017",
+      "daily_orders": 91,
+      "reference_poi": "融侨锦江",
+      "source_url": "https://www.amap.com/place/B024F04Y8U",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "宝龙城市广场",
+      "lng": 119.291555,
+      "lat": 26.061551,
+      "id": "c121",
+      "daily_orders": 90,
+      "reference_poi": "宝龙广场(福州台江店)",
+      "source_url": "https://ditu.amap.com/place/B024F04A3C",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "万象九宜城",
+      "lng": 119.290845,
+      "lat": 26.064049,
+      "id": "c029",
+      "daily_orders": 81,
+      "reference_poi": "天虹百货(万象九宜城店)",
+      "source_url": "https://www.amap.com/place/B0FFGZSJAA",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "苏宁广场",
+      "lng": 119.286901,
+      "lat": 26.060649,
+      "id": "c030",
+      "daily_orders": 67,
+      "reference_poi": "苏宁广场(福州市台江区)地址电话-Amap",
+      "source_url": "https://www.amap.com/place/B024F0ZWF4",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "群升国际A区",
+      "lng": 119.308166,
+      "lat": 26.056442,
+      "id": "c122",
+      "daily_orders": 104,
+      "reference_poi": "群升国际A区",
+      "source_url": "https://ditu.amap.com/place/B024F04WUL",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "福州华侨中学片区",
+      "lng": 119.294807,
+      "lat": 26.056102,
+      "id": "c037",
+      "daily_orders": 50,
+      "reference_poi": "福建省福州华侨中学",
+      "source_url": "https://www.amap.com/place/B024F01DPF",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "三坊七巷吉庇巷",
+      "lng": 119.298746,
+      "lat": 26.080355,
+      "id": "c043",
+      "daily_orders": 54,
+      "reference_poi": "三坊七巷-吉庇巷",
+      "source_url": "https://www.amap.com/place/B0FFGXSJCM",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "茶亭国际",
+      "lng": 119.305397,
+      "lat": 26.068391,
+      "id": "c044",
+      "daily_orders": 78,
+      "reference_poi": "茶亭国际",
+      "source_url": "https://www.amap.com/place/B024F0VIA2",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "福州大饭店片区",
+      "lng": 119.304157,
+      "lat": 26.073659,
+      "id": "c047",
+      "daily_orders": 63,
+      "reference_poi": "福州大饭店",
+      "source_url": "https://www.amap.com/place/B024F00D49",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "黎明片区",
+      "lng": 119.283075,
+      "lat": 26.072875,
+      "id": "c115",
+      "daily_orders": 60,
+      "reference_poi": "福建海峡银行(福州黎明支行)",
+      "source_url": "https://www.amap.com/place/B024F0U6RI",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "阳光城",
+      "lng": 119.312943,
+      "lat": 26.082313,
+      "id": "c033",
+      "daily_orders": 72,
+      "reference_poi": "阳光城",
+      "source_url": "https://www.amap.com/place/B024F0TUSZ",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "福建海峡银行鼓楼支行片区",
+      "lng": 119.310666,
+      "lat": 26.075113,
+      "id": "c114",
+      "daily_orders": 57,
+      "reference_poi": "福建海峡银行(福州鼓楼支行)",
+      "source_url": "https://www.amap.com/place/B0FFK5MY2U",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "福州则徐中学片区",
+      "lng": 119.324458,
+      "lat": 26.073825,
+      "id": "c070",
+      "daily_orders": 50,
+      "reference_poi": "福建省福州则徐中学",
+      "source_url": "https://www.amap.com/place/B024F03B0D",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "东二环泰禾广场东区",
+      "lng": 119.339434,
+      "lat": 26.090047,
+      "id": "c055",
+      "daily_orders": 108,
+      "reference_poi": "泰禾广场东区",
+      "source_url": "https://www.amap.com/place/B0FFKU0OAV",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "泰禾新天18号楼",
+      "lng": 119.334742,
+      "lat": 26.091202,
+      "id": "c125",
+      "daily_orders": 87,
+      "reference_poi": "东二环泰禾城市广场(二期)新天18号楼",
+      "source_url": "https://ditu.amap.com/place/B0FFJ3DO9F",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "保利香槟国际",
+      "lng": 119.334315,
+      "lat": 26.095067,
+      "id": "c057",
+      "daily_orders": 113,
+      "reference_poi": "保利香槟国际",
+      "source_url": "https://www.amap.com/place/B024F0U5WC",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "世纪城",
+      "lng": 119.326044,
+      "lat": 26.087006,
+      "id": "c068",
+      "daily_orders": 109,
+      "reference_poi": "世纪城(东门)",
+      "source_url": "https://www.amap.com/place/B024F037N1",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "泰禾凯宾斯基商务区",
+      "lng": 119.332884,
+      "lat": 26.092594,
+      "id": "c054",
+      "daily_orders": 80,
+      "reference_poi": "泰禾凯宾斯基酒店",
+      "source_url": "https://www.amap.com/place/B0FFG9S5US",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "晋安区政府片区",
+      "lng": 119.328591,
+      "lat": 26.081963,
+      "id": "c063",
+      "daily_orders": 81,
+      "reference_poi": "福州市晋安区人民政府",
+      "source_url": "https://www.amap.com/place/B024F0052C",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "晋安湖公园周边",
+      "lng": 119.344105,
+      "lat": 26.085111,
+      "id": "c066",
+      "daily_orders": 102,
+      "reference_poi": "晋安湖公园(福州市晋安区)地址路线导航-Amap",
+      "source_url": "https://www.amap.com/place/B0FFLKISQN",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "岳峰镇片区",
+      "lng": 119.340337,
+      "lat": 26.096416,
+      "id": "c067",
+      "daily_orders": 110,
+      "reference_poi": "岳峰镇",
+      "source_url": "https://www.amap.com/place/B0FFKYRH62",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "福州第十中学片区",
+      "lng": 119.328989,
+      "lat": 26.089446,
+      "id": "c069",
+      "daily_orders": 53,
+      "reference_poi": "福建省福州第十中学(建设中)(福州市晋安区)地址路线导航-Amap",
+      "source_url": "https://www.amap.com/place/B024F05EP8",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "国一大厦",
+      "lng": 119.326514,
+      "lat": 26.079193,
+      "id": "c050",
+      "daily_orders": 75,
+      "reference_poi": "同君福大酒楼(国一大厦店)",
+      "source_url": "https://www.amap.com/place/B024F04Y0L",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "福州电视中心",
+      "lng": 119.336959,
+      "lat": 26.065023,
+      "id": "c127",
+      "daily_orders": 72,
+      "reference_poi": "福州电视中心",
+      "source_url": "https://ditu.amap.com/place/B024F01C7C",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "福州广场",
+      "lng": 119.308584,
+      "lat": 26.097433,
+      "id": "c031",
+      "daily_orders": 65,
+      "reference_poi": "福州广场(福州市鼓楼区)地址路线导航-Amap",
+      "source_url": "https://www.amap.com/place/B024F003CA",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "海西高新技术产业园创新园片区",
+      "lng": 119.210858,
+      "lat": 26.039777,
+      "id": "c071",
+      "daily_orders": 97,
+      "reference_poi": "闽航游泳健身游泳馆(创新园店)",
+      "source_url": "https://www.amap.com/place/B0FFGB475V",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "福建师范大学旗山校区",
+      "lng": 119.210399,
+      "lat": 26.027911,
+      "id": "c072",
+      "daily_orders": 97,
+      "reference_poi": "福建师范大学(旗山校区)",
+      "source_url": "https://www.amap.com/place/B024F055FS",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "福建师大文旅与公管学院",
+      "lng": 119.214112,
+      "lat": 26.021589,
+      "id": "c074",
+      "daily_orders": 51,
+      "reference_poi": "福建师范大学旗山校区文化旅游与公共管理学院",
+      "source_url": "https://www.amap.com/place/B024F05NF0",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "福州大学旗山校区",
+      "lng": 119.196135,
+      "lat": 26.056756,
+      "id": "c076",
+      "daily_orders": 102,
+      "reference_poi": "福州大学(旗山校区)",
+      "source_url": "https://amap.com/place/B024F05T6I",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "正荣财富中心",
+      "lng": 119.218236,
+      "lat": 26.017647,
+      "id": "c131",
+      "daily_orders": 85,
+      "reference_poi": "正荣·财富中心",
+      "source_url": "https://ditu.amap.com/place/B024F0YI9H",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "群升片区",
+      "lng": 119.221453,
+      "lat": 26.014152,
+      "id": "c085",
+      "daily_orders": 104,
+      "reference_poi": "福四爷北京烤鸭(群升店)",
+      "source_url": "https://www.amap.com/place/B0HK6A4RWM",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "博仕后家园",
+      "lng": 119.206959,
+      "lat": 26.051517,
+      "id": "c086",
+      "daily_orders": 96,
+      "reference_poi": "博仕后家园",
+      "source_url": "https://www.amap.com/place/B024F059AN",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "中海凯骊酒店商务片区",
+      "lng": 119.217197,
+      "lat": 26.050087,
+      "id": "c091",
+      "daily_orders": 88,
+      "reference_poi": "福州中海凯骊酒店",
+      "source_url": "https://www.amap.com/place/B0H35U500X",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "福建师大旗山东北门生活区",
+      "lng": 119.208748,
+      "lat": 26.037842,
+      "id": "c073",
+      "daily_orders": 65,
+      "reference_poi": "福建师范大学旗山校区(东北1门)",
+      "source_url": "https://www.amap.com/place/B0M6CHTZX6",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "福州大学旗山南门生活区",
+      "lng": 119.198973,
+      "lat": 26.049846,
+      "id": "c077",
+      "daily_orders": 65,
+      "reference_poi": "福州大学旗山校区(南门)",
+      "source_url": "https://www.amap.com/place/B024F05EZM",
+      "demand_source": "scenario_assumption"
+    },
+    {
+      "name": "桔园洲地铁站片区",
+      "lng": 119.242783,
+      "lat": 26.046869,
+      "id": "c013",
+      "daily_orders": 60,
+      "reference_poi": "桔园洲(地铁站)",
+      "source_url": "https://www.amap.com/place/BV10210915",
+      "demand_source": "scenario_assumption"
+    }
+  ],
+  "routes": [
+    {
+      "site_id": "site_jinshan",
+      "community_id": "c001",
+      "straight_distance_m": 461,
+      "riding_distance_m": 539,
+      "riding_duration_min": 4.5,
+      "detour_ratio": 1.1691973969631237,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.274,
+          26.04
+        ],
+        [
+          119.273945,
+          26.039484
+        ],
+        [
+          119.273839,
+          26.038969
+        ],
+        [
+          119.273733,
+          26.038454
+        ],
+        [
+          119.273678,
+          26.037938
+        ],
+        [
+          119.273697,
+          26.037419
+        ],
+        [
+          119.273766,
+          26.036898
+        ],
+        [
+          119.273836,
+          26.036377
+        ],
+        [
+          119.273854,
+          26.035858
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_jinshan",
+      "community_id": "c003",
+      "straight_distance_m": 258,
+      "riding_distance_m": 322,
+      "riding_duration_min": 3.5,
+      "detour_ratio": 1.248062015503876,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.274,
+          26.04
+        ],
+        [
+          119.274232,
+          26.039793
+        ],
+        [
+          119.274444,
+          26.039562
+        ],
+        [
+          119.274657,
+          26.039331
+        ],
+        [
+          119.274888,
+          26.039124
+        ],
+        [
+          119.275147,
+          26.038952
+        ],
+        [
+          119.275424,
+          26.038803
+        ],
+        [
+          119.275701,
+          26.038655
+        ],
+        [
+          119.275959,
+          26.038483
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_jinshan",
+      "community_id": "c007",
+      "straight_distance_m": 604,
+      "riding_distance_m": 707,
+      "riding_duration_min": 5.2,
+      "detour_ratio": 1.1705298013245033,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.274,
+          26.04
+        ],
+        [
+          119.274718,
+          26.040206
+        ],
+        [
+          119.275461,
+          26.040342
+        ],
+        [
+          119.276205,
+          26.040478
+        ],
+        [
+          119.276923,
+          26.040683
+        ],
+        [
+          119.277605,
+          26.040988
+        ],
+        [
+          119.278262,
+          26.041361
+        ],
+        [
+          119.278919,
+          26.041735
+        ],
+        [
+          119.279601,
+          26.042039
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_jinshan",
+      "community_id": "c008",
+      "straight_distance_m": 804,
+      "riding_distance_m": 973,
+      "riding_duration_min": 6.4,
+      "detour_ratio": 1.2101990049751243,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.274,
+          26.04
+        ],
+        [
+          119.274433,
+          26.040812
+        ],
+        [
+          119.274949,
+          26.041587
+        ],
+        [
+          119.275466,
+          26.042362
+        ],
+        [
+          119.275898,
+          26.043174
+        ],
+        [
+          119.276214,
+          26.044039
+        ],
+        [
+          119.276445,
+          26.044941
+        ],
+        [
+          119.276677,
+          26.045843
+        ],
+        [
+          119.276992,
+          26.046708
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_jinshan",
+      "community_id": "c118",
+      "straight_distance_m": 1661,
+      "riding_distance_m": 2143,
+      "riding_duration_min": 11.7,
+      "detour_ratio": 1.2901866345574955,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.274,
+          26.04
+        ],
+        [
+          119.271921,
+          26.040133
+        ],
+        [
+          119.26984,
+          26.040472
+        ],
+        [
+          119.267759,
+          26.040811
+        ],
+        [
+          119.26568,
+          26.040944
+        ],
+        [
+          119.263602,
+          26.040785
+        ],
+        [
+          119.261526,
+          26.040419
+        ],
+        [
+          119.25945,
+          26.040052
+        ],
+        [
+          119.257372,
+          26.039893
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_jinshan",
+      "community_id": "c119",
+      "straight_distance_m": 1517,
+      "riding_distance_m": 2018,
+      "riding_duration_min": 11.2,
+      "detour_ratio": 1.3302570863546472,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.274,
+          26.04
+        ],
+        [
+          119.273755,
+          26.0417
+        ],
+        [
+          119.273676,
+          26.043435
+        ],
+        [
+          119.273597,
+          26.045171
+        ],
+        [
+          119.273352,
+          26.046871
+        ],
+        [
+          119.272872,
+          26.048519
+        ],
+        [
+          119.272225,
+          26.050132
+        ],
+        [
+          119.271578,
+          26.051744
+        ],
+        [
+          119.271097,
+          26.053393
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_jinshan",
+      "community_id": "c107",
+      "straight_distance_m": 1237,
+      "riding_distance_m": 1645,
+      "riding_duration_min": 9.5,
+      "detour_ratio": 1.3298302344381567,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.274,
+          26.04
+        ],
+        [
+          119.274917,
+          26.041112
+        ],
+        [
+          119.275951,
+          26.042142
+        ],
+        [
+          119.276985,
+          26.043171
+        ],
+        [
+          119.277903,
+          26.044283
+        ],
+        [
+          119.278655,
+          26.045513
+        ],
+        [
+          119.279292,
+          26.046826
+        ],
+        [
+          119.279928,
+          26.048138
+        ],
+        [
+          119.280681,
+          26.049368
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_baolong",
+      "community_id": "c107",
+      "straight_distance_m": 2228,
+      "riding_distance_m": 3743,
+      "riding_duration_min": 25.0,
+      "detour_ratio": 1.6799820466786355,
+      "barrier_tag": "跨闽江·尤溪洲大桥",
+      "route_polyline": [
+        [
+          119.298,
+          26.062
+        ],
+        [
+          119.296577,
+          26.060517
+        ],
+        [
+          119.294997,
+          26.059165
+        ],
+        [
+          119.293417,
+          26.057813
+        ],
+        [
+          119.291994,
+          26.05633
+        ],
+        [
+          119.290792,
+          26.054663
+        ],
+        [
+          119.289747,
+          26.052865
+        ],
+        [
+          119.288702,
+          26.051067
+        ],
+        [
+          119.2875,
+          26.0494
+        ],
+        [
+          119.286647,
+          26.049456
+        ],
+        [
+          119.285794,
+          26.049597
+        ],
+        [
+          119.284941,
+          26.049737
+        ],
+        [
+          119.284089,
+          26.049793
+        ],
+        [
+          119.283236,
+          26.049729
+        ],
+        [
+          119.282385,
+          26.049581
+        ],
+        [
+          119.281533,
+          26.049432
+        ],
+        [
+          119.280681,
+          26.049368
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_jinshan",
+      "community_id": "c015",
+      "straight_distance_m": 1149,
+      "riding_distance_m": 1436,
+      "riding_duration_min": 8.5,
+      "detour_ratio": 1.2497824194952132,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.274,
+          26.04
+        ],
+        [
+          119.274979,
+          26.039037
+        ],
+        [
+          119.27587,
+          26.03797
+        ],
+        [
+          119.276761,
+          26.036903
+        ],
+        [
+          119.277741,
+          26.035939
+        ],
+        [
+          119.278845,
+          26.035122
+        ],
+        [
+          119.280038,
+          26.034409
+        ],
+        [
+          119.281231,
+          26.033696
+        ],
+        [
+          119.282336,
+          26.032879
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_jinshan",
+      "community_id": "c016",
+      "straight_distance_m": 984,
+      "riding_distance_m": 1269,
+      "riding_duration_min": 7.8,
+      "detour_ratio": 1.2896341463414633,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.274,
+          26.04
+        ],
+        [
+          119.275229,
+          26.040085
+        ],
+        [
+          119.276475,
+          26.04005
+        ],
+        [
+          119.27772,
+          26.040014
+        ],
+        [
+          119.278949,
+          26.0401
+        ],
+        [
+          119.280154,
+          26.040356
+        ],
+        [
+          119.281342,
+          26.040734
+        ],
+        [
+          119.282529,
+          26.041111
+        ],
+        [
+          119.283734,
+          26.041368
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_baolong",
+      "community_id": "c016",
+      "straight_distance_m": 2701,
+      "riding_distance_m": 4538,
+      "riding_duration_min": 25.6,
+      "detour_ratio": 1.6801184746390225,
+      "barrier_tag": "跨闽江·尤溪洲大桥",
+      "route_polyline": [
+        [
+          119.298,
+          26.062
+        ],
+        [
+          119.296577,
+          26.060517
+        ],
+        [
+          119.294997,
+          26.059165
+        ],
+        [
+          119.293417,
+          26.057813
+        ],
+        [
+          119.291994,
+          26.05633
+        ],
+        [
+          119.290792,
+          26.054663
+        ],
+        [
+          119.289747,
+          26.052865
+        ],
+        [
+          119.288702,
+          26.051067
+        ],
+        [
+          119.2875,
+          26.0494
+        ],
+        [
+          119.286959,
+          26.048429
+        ],
+        [
+          119.286318,
+          26.047505
+        ],
+        [
+          119.285676,
+          26.046581
+        ],
+        [
+          119.285135,
+          26.04561
+        ],
+        [
+          119.284735,
+          26.044573
+        ],
+        [
+          119.284435,
+          26.043489
+        ],
+        [
+          119.284134,
+          26.042405
+        ],
+        [
+          119.283734,
+          26.041368
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_jinshan",
+      "community_id": "c010",
+      "straight_distance_m": 3149,
+      "riding_distance_m": 4062,
+      "riding_duration_min": 20.5,
+      "detour_ratio": 1.2899333121625913,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.274,
+          26.04
+        ],
+        [
+          119.270058,
+          26.039869
+        ],
+        [
+          119.266076,
+          26.040126
+        ],
+        [
+          119.262093,
+          26.040384
+        ],
+        [
+          119.258151,
+          26.040252
+        ],
+        [
+          119.254267,
+          26.039571
+        ],
+        [
+          119.250422,
+          26.0385
+        ],
+        [
+          119.246578,
+          26.03743
+        ],
+        [
+          119.242693,
+          26.036748
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_gaoxin",
+      "community_id": "c010",
+      "straight_distance_m": 1977,
+      "riding_distance_m": 3598,
+      "riding_duration_min": 27.4,
+      "detour_ratio": 1.8199291856348,
+      "barrier_tag": "跨乌龙江·浦上大桥",
+      "route_polyline": [
+        [
+          119.223,
+          26.035
+        ],
+        [
+          119.223895,
+          26.03343
+        ],
+        [
+          119.22464,
+          26.03176
+        ],
+        [
+          119.225385,
+          26.03009
+        ],
+        [
+          119.22628,
+          26.02852
+        ],
+        [
+          119.227385,
+          26.02709
+        ],
+        [
+          119.22864,
+          26.02576
+        ],
+        [
+          119.229895,
+          26.02443
+        ],
+        [
+          119.231,
+          26.023
+        ],
+        [
+          119.232582,
+          26.024616
+        ],
+        [
+          119.234336,
+          26.026086
+        ],
+        [
+          119.236089,
+          26.027557
+        ],
+        [
+          119.237671,
+          26.029172
+        ],
+        [
+          119.239012,
+          26.030994
+        ],
+        [
+          119.240182,
+          26.03296
+        ],
+        [
+          119.241352,
+          26.034927
+        ],
+        [
+          119.242693,
+          26.036748
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_jinshan",
+      "community_id": "c014",
+      "straight_distance_m": 3359,
+      "riding_distance_m": 4064,
+      "riding_duration_min": 20.5,
+      "detour_ratio": 1.2098838940160763,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.274,
+          26.04
+        ],
+        [
+          119.270049,
+          26.041366
+        ],
+        [
+          119.266207,
+          26.043132
+        ],
+        [
+          119.262364,
+          26.044898
+        ],
+        [
+          119.258413,
+          26.046263
+        ],
+        [
+          119.25431,
+          26.047063
+        ],
+        [
+          119.2501,
+          26.047462
+        ],
+        [
+          119.24589,
+          26.047861
+        ],
+        [
+          119.241787,
+          26.048661
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_gaoxin",
+      "community_id": "c014",
+      "straight_distance_m": 2415,
+      "riding_distance_m": 4605,
+      "riding_duration_min": 31.9,
+      "detour_ratio": 1.906832298136646,
+      "barrier_tag": "跨乌龙江·浦上大桥",
+      "route_polyline": [
+        [
+          119.223,
+          26.035
+        ],
+        [
+          119.223895,
+          26.03343
+        ],
+        [
+          119.22464,
+          26.03176
+        ],
+        [
+          119.225385,
+          26.03009
+        ],
+        [
+          119.22628,
+          26.02852
+        ],
+        [
+          119.227385,
+          26.02709
+        ],
+        [
+          119.22864,
+          26.02576
+        ],
+        [
+          119.229895,
+          26.02443
+        ],
+        [
+          119.231,
+          26.023
+        ],
+        [
+          119.232574,
+          26.026113
+        ],
+        [
+          119.234467,
+          26.029092
+        ],
+        [
+          119.236359,
+          26.03207
+        ],
+        [
+          119.237933,
+          26.035183
+        ],
+        [
+          119.239056,
+          26.038486
+        ],
+        [
+          119.23986,
+          26.041922
+        ],
+        [
+          119.240664,
+          26.045359
+        ],
+        [
+          119.241787,
+          26.048661
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_jinshan",
+      "community_id": "c011",
+      "straight_distance_m": 3440,
+      "riding_distance_m": 4575,
+      "riding_duration_min": 22.8,
+      "detour_ratio": 1.3299418604651163,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.274,
+          26.04
+        ],
+        [
+          119.27011,
+          26.041726
+        ],
+        [
+          119.266363,
+          26.043849
+        ],
+        [
+          119.262616,
+          26.045972
+        ],
+        [
+          119.258726,
+          26.047698
+        ],
+        [
+          119.254632,
+          26.048863
+        ],
+        [
+          119.250395,
+          26.049631
+        ],
+        [
+          119.246158,
+          26.050399
+        ],
+        [
+          119.242064,
+          26.051564
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_gaoxin",
+      "community_id": "c011",
+      "straight_distance_m": 2649,
+      "riding_distance_m": 4954,
+      "riding_duration_min": 33.5,
+      "detour_ratio": 1.8701396753491883,
+      "barrier_tag": "跨乌龙江·浦上大桥",
+      "route_polyline": [
+        [
+          119.223,
+          26.035
+        ],
+        [
+          119.223895,
+          26.03343
+        ],
+        [
+          119.22464,
+          26.03176
+        ],
+        [
+          119.225385,
+          26.03009
+        ],
+        [
+          119.22628,
+          26.02852
+        ],
+        [
+          119.227385,
+          26.02709
+        ],
+        [
+          119.22864,
+          26.02576
+        ],
+        [
+          119.229895,
+          26.02443
+        ],
+        [
+          119.231,
+          26.023
+        ],
+        [
+          119.232634,
+          26.026473
+        ],
+        [
+          119.234623,
+          26.029809
+        ],
+        [
+          119.236612,
+          26.033145
+        ],
+        [
+          119.238246,
+          26.036618
+        ],
+        [
+          119.239378,
+          26.040286
+        ],
+        [
+          119.240155,
+          26.044091
+        ],
+        [
+          119.240932,
+          26.047896
+        ],
+        [
+          119.242064,
+          26.051564
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_jinshan",
+      "community_id": "c009",
+      "straight_distance_m": 3236,
+      "riding_distance_m": 4045,
+      "riding_duration_min": 20.4,
+      "detour_ratio": 1.25,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.274,
+          26.04
+        ],
+        [
+          119.270618,
+          26.042061
+        ],
+        [
+          119.267416,
+          26.044471
+        ],
+        [
+          119.264214,
+          26.046881
+        ],
+        [
+          119.260832,
+          26.048942
+        ],
+        [
+          119.257195,
+          26.05051
+        ],
+        [
+          119.253377,
+          26.051729
+        ],
+        [
+          119.249559,
+          26.052947
+        ],
+        [
+          119.245922,
+          26.054515
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_gaoxin",
+      "community_id": "c009",
+      "straight_distance_m": 3155,
+      "riding_distance_m": 5584,
+      "riding_duration_min": 36.4,
+      "detour_ratio": 1.7698890649762282,
+      "barrier_tag": "跨乌龙江·浦上大桥",
+      "route_polyline": [
+        [
+          119.223,
+          26.035
+        ],
+        [
+          119.223895,
+          26.03343
+        ],
+        [
+          119.22464,
+          26.03176
+        ],
+        [
+          119.225385,
+          26.03009
+        ],
+        [
+          119.22628,
+          26.02852
+        ],
+        [
+          119.227385,
+          26.02709
+        ],
+        [
+          119.22864,
+          26.02576
+        ],
+        [
+          119.229895,
+          26.02443
+        ],
+        [
+          119.231,
+          26.023
+        ],
+        [
+          119.233142,
+          26.026808
+        ],
+        [
+          119.235676,
+          26.030431
+        ],
+        [
+          119.23821,
+          26.034054
+        ],
+        [
+          119.240352,
+          26.037862
+        ],
+        [
+          119.24194,
+          26.041933
+        ],
+        [
+          119.243137,
+          26.046189
+        ],
+        [
+          119.244334,
+          26.050445
+        ],
+        [
+          119.245922,
+          26.054515
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_jinshan",
+      "community_id": "c000",
+      "straight_distance_m": 2247,
+      "riding_distance_m": 3910,
+      "riding_duration_min": 24.8,
+      "detour_ratio": 1.7400979083222075,
+      "barrier_tag": "跨闽江·金山大桥",
+      "route_polyline": [
+        [
+          119.274,
+          26.04
+        ],
+        [
+          119.273193,
+          26.04282
+        ],
+        [
+          119.27266,
+          26.04574
+        ],
+        [
+          119.272127,
+          26.04866
+        ],
+        [
+          119.27132,
+          26.05148
+        ],
+        [
+          119.270127,
+          26.05416
+        ],
+        [
+          119.26866,
+          26.05674
+        ],
+        [
+          119.267193,
+          26.05932
+        ],
+        [
+          119.266,
+          26.062
+        ],
+        [
+          119.267429,
+          26.061642
+        ],
+        [
+          119.268833,
+          26.061139
+        ],
+        [
+          119.270237,
+          26.060637
+        ],
+        [
+          119.271667,
+          26.060279
+        ],
+        [
+          119.273132,
+          26.060124
+        ],
+        [
+          119.274623,
+          26.060113
+        ],
+        [
+          119.276114,
+          26.060102
+        ],
+        [
+          119.27758,
+          26.059947
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_baolong",
+      "community_id": "c000",
+      "straight_distance_m": 2052,
+      "riding_distance_m": 2319,
+      "riding_duration_min": 12.5,
+      "detour_ratio": 1.1301169590643274,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.298,
+          26.062
+        ],
+        [
+          119.295429,
+          26.061923
+        ],
+        [
+          119.292833,
+          26.062099
+        ],
+        [
+          119.290237,
+          26.062276
+        ],
+        [
+          119.287667,
+          26.062199
+        ],
+        [
+          119.285132,
+          26.061763
+        ],
+        [
+          119.282623,
+          26.061073
+        ],
+        [
+          119.280114,
+          26.060383
+        ],
+        [
+          119.27758,
+          26.059947
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_jinshan",
+      "community_id": "c128",
+      "straight_distance_m": 2139,
+      "riding_distance_m": 3594,
+      "riding_duration_min": 21.3,
+      "detour_ratio": 1.6802244039270686,
+      "barrier_tag": "跨闽江·尤溪洲大桥",
+      "route_polyline": [
+        [
+          119.274,
+          26.04
+        ],
+        [
+          119.27577,
+          26.041056
+        ],
+        [
+          119.277657,
+          26.041945
+        ],
+        [
+          119.279544,
+          26.042834
+        ],
+        [
+          119.281314,
+          26.04389
+        ],
+        [
+          119.282919,
+          26.045184
+        ],
+        [
+          119.284407,
+          26.046645
+        ],
+        [
+          119.285895,
+          26.048106
+        ],
+        [
+          119.2875,
+          26.0494
+        ],
+        [
+          119.287568,
+          26.050075
+        ],
+        [
+          119.287703,
+          26.050748
+        ],
+        [
+          119.287839,
+          26.051421
+        ],
+        [
+          119.287907,
+          26.052096
+        ],
+        [
+          119.28788,
+          26.052773
+        ],
+        [
+          119.287785,
+          26.053453
+        ],
+        [
+          119.287691,
+          26.054133
+        ],
+        [
+          119.287664,
+          26.054811
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_baolong",
+      "community_id": "c128",
+      "straight_distance_m": 1306,
+      "riding_distance_m": 1580,
+      "riding_duration_min": 9.2,
+      "detour_ratio": 1.209800918836141,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.298,
+          26.062
+        ],
+        [
+          119.296645,
+          26.061192
+        ],
+        [
+          119.2952,
+          26.060513
+        ],
+        [
+          119.293756,
+          26.059833
+        ],
+        [
+          119.292401,
+          26.059026
+        ],
+        [
+          119.291172,
+          26.058036
+        ],
+        [
+          119.290032,
+          26.056918
+        ],
+        [
+          119.288893,
+          26.0558
+        ],
+        [
+          119.287664,
+          26.054811
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_baolong",
+      "community_id": "c017",
+      "straight_distance_m": 2978,
+      "riding_distance_m": 5122,
+      "riding_duration_min": 30.3,
+      "detour_ratio": 1.719946272666219,
+      "barrier_tag": "主干道高架绕行",
+      "route_polyline": [
+        [
+          119.298,
+          26.062
+        ],
+        [
+          119.29445,
+          26.063088
+        ],
+        [
+          119.290983,
+          26.064535
+        ],
+        [
+          119.287516,
+          26.065982
+        ],
+        [
+          119.283966,
+          26.06707
+        ],
+        [
+          119.280298,
+          26.06765
+        ],
+        [
+          119.276548,
+          26.067872
+        ],
+        [
+          119.272797,
+          26.068094
+        ],
+        [
+          119.26913,
+          26.068675
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_baolong",
+      "community_id": "c121",
+      "straight_distance_m": 646,
+      "riding_distance_m": 756,
+      "riding_duration_min": 5.4,
+      "detour_ratio": 1.1702786377708978,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.298,
+          26.062
+        ],
+        [
+          119.29719,
+          26.062001
+        ],
+        [
+          119.296375,
+          26.062081
+        ],
+        [
+          119.29556,
+          26.062162
+        ],
+        [
+          119.294751,
+          26.062162
+        ],
+        [
+          119.293949,
+          26.062049
+        ],
+        [
+          119.293153,
+          26.061857
+        ],
+        [
+          119.292357,
+          26.061664
+        ],
+        [
+          119.291555,
+          26.061551
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_baolong",
+      "community_id": "c029",
+      "straight_distance_m": 750,
+      "riding_distance_m": 997,
+      "riding_duration_min": 6.5,
+      "detour_ratio": 1.3293333333333333,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.298,
+          26.062
+        ],
+        [
+          119.297124,
+          26.062319
+        ],
+        [
+          119.296273,
+          26.062727
+        ],
+        [
+          119.295422,
+          26.063135
+        ],
+        [
+          119.294545,
+          26.063454
+        ],
+        [
+          119.293633,
+          26.063647
+        ],
+        [
+          119.292695,
+          26.063751
+        ],
+        [
+          119.291757,
+          26.063856
+        ],
+        [
+          119.290845,
+          26.064049
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_baolong",
+      "community_id": "c030",
+      "straight_distance_m": 1119,
+      "riding_distance_m": 1264,
+      "riding_duration_min": 7.7,
+      "detour_ratio": 1.129579982126899,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.298,
+          26.062
+        ],
+        [
+          119.296601,
+          26.061929
+        ],
+        [
+          119.295185,
+          26.061995
+        ],
+        [
+          119.293769,
+          26.062062
+        ],
+        [
+          119.292369,
+          26.06199
+        ],
+        [
+          119.290994,
+          26.061724
+        ],
+        [
+          119.289635,
+          26.06132
+        ],
+        [
+          119.288277,
+          26.060915
+        ],
+        [
+          119.286901,
+          26.060649
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_baolong",
+      "community_id": "c122",
+      "straight_distance_m": 1189,
+      "riding_distance_m": 1439,
+      "riding_duration_min": 8.5,
+      "detour_ratio": 1.210260723296888,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.298,
+          26.062
+        ],
+        [
+          119.299222,
+          26.061216
+        ],
+        [
+          119.300375,
+          26.060306
+        ],
+        [
+          119.301528,
+          26.059395
+        ],
+        [
+          119.30275,
+          26.058611
+        ],
+        [
+          119.304069,
+          26.058006
+        ],
+        [
+          119.305458,
+          26.057527
+        ],
+        [
+          119.306846,
+          26.057047
+        ],
+        [
+          119.308166,
+          26.056442
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_baolong",
+      "community_id": "c037",
+      "straight_distance_m": 729,
+      "riding_distance_m": 853,
+      "riding_duration_min": 5.9,
+      "detour_ratio": 1.1700960219478738,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.298,
+          26.062
+        ],
+        [
+          119.297549,
+          26.061291
+        ],
+        [
+          119.297025,
+          26.060621
+        ],
+        [
+          119.296501,
+          26.059952
+        ],
+        [
+          119.29605,
+          26.059243
+        ],
+        [
+          119.295702,
+          26.058477
+        ],
+        [
+          119.295428,
+          26.057672
+        ],
+        [
+          119.295154,
+          26.056867
+        ],
+        [
+          119.294807,
+          26.056102
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_baolong",
+      "community_id": "c043",
+      "straight_distance_m": 2042,
+      "riding_distance_m": 2389,
+      "riding_duration_min": 12.9,
+      "detour_ratio": 1.1699314397649363,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.298,
+          26.062
+        ],
+        [
+          119.298255,
+          26.064288
+        ],
+        [
+          119.298737,
+          26.066566
+        ],
+        [
+          119.29922,
+          26.068845
+        ],
+        [
+          119.299474,
+          26.071133
+        ],
+        [
+          119.299406,
+          26.073434
+        ],
+        [
+          119.29911,
+          26.075744
+        ],
+        [
+          119.298814,
+          26.078054
+        ],
+        [
+          119.298746,
+          26.080355
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_baolong",
+      "community_id": "c044",
+      "straight_distance_m": 1025,
+      "riding_distance_m": 1240,
+      "riding_duration_min": 7.6,
+      "detour_ratio": 1.2097560975609756,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.298,
+          26.062
+        ],
+        [
+          119.298981,
+          26.062734
+        ],
+        [
+          119.300041,
+          26.063376
+        ],
+        [
+          119.301101,
+          26.064018
+        ],
+        [
+          119.302082,
+          26.064752
+        ],
+        [
+          119.30295,
+          26.065616
+        ],
+        [
+          119.303739,
+          26.066571
+        ],
+        [
+          119.304529,
+          26.067527
+        ],
+        [
+          119.305397,
+          26.068391
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_baolong",
+      "community_id": "c047",
+      "straight_distance_m": 1435,
+      "riding_distance_m": 1909,
+      "riding_duration_min": 10.7,
+      "detour_ratio": 1.3303135888501743,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.298,
+          26.062
+        ],
+        [
+          119.298872,
+          26.063403
+        ],
+        [
+          119.299889,
+          26.06473
+        ],
+        [
+          119.300906,
+          26.066057
+        ],
+        [
+          119.301778,
+          26.06746
+        ],
+        [
+          119.302445,
+          26.068972
+        ],
+        [
+          119.302968,
+          26.07056
+        ],
+        [
+          119.30349,
+          26.072148
+        ],
+        [
+          119.304157,
+          26.073659
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_baolong",
+      "community_id": "c115",
+      "straight_distance_m": 1920,
+      "riding_distance_m": 2246,
+      "riding_duration_min": 12.2,
+      "detour_ratio": 1.1697916666666666,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.298,
+          26.062
+        ],
+        [
+          119.29623,
+          26.063491
+        ],
+        [
+          119.294595,
+          26.065167
+        ],
+        [
+          119.29296,
+          26.066842
+        ],
+        [
+          119.29119,
+          26.068333
+        ],
+        [
+          119.289229,
+          26.069561
+        ],
+        [
+          119.287132,
+          26.070604
+        ],
+        [
+          119.285036,
+          26.071647
+        ],
+        [
+          119.283075,
+          26.072875
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_baolong",
+      "community_id": "c033",
+      "straight_distance_m": 2707,
+      "riding_distance_m": 3384,
+      "riding_duration_min": 17.4,
+      "detour_ratio": 1.250092353158478,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.298,
+          26.062
+        ],
+        [
+          119.300046,
+          26.064408
+        ],
+        [
+          119.302345,
+          26.06663
+        ],
+        [
+          119.304644,
+          26.068852
+        ],
+        [
+          119.30669,
+          26.07126
+        ],
+        [
+          119.30838,
+          26.07393
+        ],
+        [
+          119.309817,
+          26.076786
+        ],
+        [
+          119.311254,
+          26.079643
+        ],
+        [
+          119.312943,
+          26.082313
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_dongerhuan",
+      "community_id": "c033",
+      "straight_distance_m": 2452,
+      "riding_distance_m": 3065,
+      "riding_duration_min": 15.9,
+      "detour_ratio": 1.25,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.335,
+          26.092
+        ],
+        [
+          119.332158,
+          26.090983
+        ],
+        [
+          119.329195,
+          26.09024
+        ],
+        [
+          119.326233,
+          26.089497
+        ],
+        [
+          119.32339,
+          26.08848
+        ],
+        [
+          119.320718,
+          26.087075
+        ],
+        [
+          119.318167,
+          26.085396
+        ],
+        [
+          119.315615,
+          26.083718
+        ],
+        [
+          119.312943,
+          26.082313
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_baolong",
+      "community_id": "c114",
+      "straight_distance_m": 1930,
+      "riding_distance_m": 2181,
+      "riding_duration_min": 11.9,
+      "detour_ratio": 1.1300518134715025,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.298,
+          26.062
+        ],
+        [
+          119.299698,
+          26.063528
+        ],
+        [
+          119.30156,
+          26.064898
+        ],
+        [
+          119.303421,
+          26.066269
+        ],
+        [
+          119.30512,
+          26.067797
+        ],
+        [
+          119.306588,
+          26.069547
+        ],
+        [
+          119.307893,
+          26.071455
+        ],
+        [
+          119.309198,
+          26.073363
+        ],
+        [
+          119.310666,
+          26.075113
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_dongerhuan",
+      "community_id": "c114",
+      "straight_distance_m": 3071,
+      "riding_distance_m": 3470,
+      "riding_duration_min": 17.8,
+      "detour_ratio": 1.1299251058287203,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.335,
+          26.092
+        ],
+        [
+          119.33181,
+          26.090103
+        ],
+        [
+          119.32841,
+          26.088508
+        ],
+        [
+          119.32501,
+          26.086914
+        ],
+        [
+          119.32182,
+          26.085017
+        ],
+        [
+          119.318926,
+          26.082692
+        ],
+        [
+          119.316243,
+          26.080065
+        ],
+        [
+          119.313559,
+          26.077438
+        ],
+        [
+          119.310666,
+          26.075113
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_dongerhuan",
+      "community_id": "c070",
+      "straight_distance_m": 2279,
+      "riding_distance_m": 2940,
+      "riding_duration_min": 15.4,
+      "detour_ratio": 1.2900394910048267,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.335,
+          26.092
+        ],
+        [
+          119.333523,
+          26.089821
+        ],
+        [
+          119.331819,
+          26.087773
+        ],
+        [
+          119.330116,
+          26.085724
+        ],
+        [
+          119.328638,
+          26.083545
+        ],
+        [
+          119.32748,
+          26.081181
+        ],
+        [
+          119.326548,
+          26.078685
+        ],
+        [
+          119.325616,
+          26.07619
+        ],
+        [
+          119.324458,
+          26.073825
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_dongerhuan",
+      "community_id": "c055",
+      "straight_distance_m": 493,
+      "riding_distance_m": 577,
+      "riding_duration_min": 4.6,
+      "detour_ratio": 1.1703853955375254,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.335,
+          26.092
+        ],
+        [
+          119.335537,
+          26.091717
+        ],
+        [
+          119.33605,
+          26.091379
+        ],
+        [
+          119.336563,
+          26.091041
+        ],
+        [
+          119.3371,
+          26.090757
+        ],
+        [
+          119.337671,
+          26.090552
+        ],
+        [
+          119.338267,
+          26.090402
+        ],
+        [
+          119.338863,
+          26.090252
+        ],
+        [
+          119.339434,
+          26.090047
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_dongerhuan",
+      "community_id": "c125",
+      "straight_distance_m": 92,
+      "riding_distance_m": 122,
+      "riding_duration_min": 2.6,
+      "detour_ratio": 1.326086956521739,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.335,
+          26.092
+        ],
+        [
+          119.334961,
+          26.091903
+        ],
+        [
+          119.334912,
+          26.091808
+        ],
+        [
+          119.334862,
+          26.091714
+        ],
+        [
+          119.334823,
+          26.091616
+        ],
+        [
+          119.334798,
+          26.091514
+        ],
+        [
+          119.334783,
+          26.091409
+        ],
+        [
+          119.334767,
+          26.091304
+        ],
+        [
+          119.334742,
+          26.091202
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_dongerhuan",
+      "community_id": "c057",
+      "straight_distance_m": 348,
+      "riding_distance_m": 435,
+      "riding_duration_min": 4.0,
+      "detour_ratio": 1.25,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.335,
+          26.092
+        ],
+        [
+          119.334941,
+          26.092389
+        ],
+        [
+          119.334921,
+          26.092787
+        ],
+        [
+          119.3349,
+          26.093185
+        ],
+        [
+          119.334842,
+          26.093575
+        ],
+        [
+          119.334729,
+          26.093952
+        ],
+        [
+          119.334578,
+          26.094321
+        ],
+        [
+          119.334428,
+          26.09469
+        ],
+        [
+          119.334315,
+          26.095067
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_dongerhuan",
+      "community_id": "c068",
+      "straight_distance_m": 1053,
+      "riding_distance_m": 1274,
+      "riding_duration_min": 7.8,
+      "detour_ratio": 1.2098765432098766,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.335,
+          26.092
+        ],
+        [
+          119.333837,
+          26.091454
+        ],
+        [
+          119.332611,
+          26.09102
+        ],
+        [
+          119.331386,
+          26.090586
+        ],
+        [
+          119.330222,
+          26.09004
+        ],
+        [
+          119.329147,
+          26.089337
+        ],
+        [
+          119.328133,
+          26.088523
+        ],
+        [
+          119.32712,
+          26.087709
+        ],
+        [
+          119.326044,
+          26.087006
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_dongerhuan",
+      "community_id": "c054",
+      "straight_distance_m": 221,
+      "riding_distance_m": 250,
+      "riding_duration_min": 3.1,
+      "detour_ratio": 1.1312217194570136,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.335,
+          26.092
+        ],
+        [
+          119.334741,
+          26.092093
+        ],
+        [
+          119.334489,
+          26.092212
+        ],
+        [
+          119.334237,
+          26.092331
+        ],
+        [
+          119.333978,
+          26.092424
+        ],
+        [
+          119.333708,
+          26.09248
+        ],
+        [
+          119.333431,
+          26.092509
+        ],
+        [
+          119.333154,
+          26.092538
+        ],
+        [
+          119.332884,
+          26.092594
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_dongerhuan",
+      "community_id": "c063",
+      "straight_distance_m": 1287,
+      "riding_distance_m": 1609,
+      "riding_duration_min": 9.3,
+      "detour_ratio": 1.2501942501942502,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.335,
+          26.092
+        ],
+        [
+          119.334111,
+          26.090802
+        ],
+        [
+          119.333097,
+          26.089683
+        ],
+        [
+          119.332083,
+          26.088564
+        ],
+        [
+          119.331193,
+          26.087366
+        ],
+        [
+          119.33048,
+          26.086055
+        ],
+        [
+          119.329892,
+          26.084665
+        ],
+        [
+          119.329304,
+          26.083274
+        ],
+        [
+          119.328591,
+          26.081963
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_dongerhuan",
+      "community_id": "c066",
+      "straight_distance_m": 1189,
+      "riding_distance_m": 1344,
+      "riding_duration_min": 8.1,
+      "detour_ratio": 1.1303616484440706,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.335,
+          26.092
+        ],
+        [
+          119.336078,
+          26.091059
+        ],
+        [
+          119.33707,
+          26.090005
+        ],
+        [
+          119.338062,
+          26.08895
+        ],
+        [
+          119.339139,
+          26.088009
+        ],
+        [
+          119.340338,
+          26.087228
+        ],
+        [
+          119.341622,
+          26.08656
+        ],
+        [
+          119.342906,
+          26.085892
+        ],
+        [
+          119.344105,
+          26.085111
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_dongerhuan",
+      "community_id": "c067",
+      "straight_distance_m": 725,
+      "riding_distance_m": 848,
+      "riding_duration_min": 5.9,
+      "detour_ratio": 1.1696551724137931,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.335,
+          26.092
+        ],
+        [
+          119.335706,
+          26.092505
+        ],
+        [
+          119.336467,
+          26.092944
+        ],
+        [
+          119.337228,
+          26.093383
+        ],
+        [
+          119.337933,
+          26.093888
+        ],
+        [
+          119.338562,
+          26.094487
+        ],
+        [
+          119.339135,
+          26.095152
+        ],
+        [
+          119.339709,
+          26.095817
+        ],
+        [
+          119.340337,
+          26.096416
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_dongerhuan",
+      "community_id": "c069",
+      "straight_distance_m": 664,
+      "riding_distance_m": 830,
+      "riding_duration_min": 5.8,
+      "detour_ratio": 1.25,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.335,
+          26.092
+        ],
+        [
+          119.334226,
+          26.091734
+        ],
+        [
+          119.333421,
+          26.091542
+        ],
+        [
+          119.332615,
+          26.09135
+        ],
+        [
+          119.331841,
+          26.091084
+        ],
+        [
+          119.331112,
+          26.090712
+        ],
+        [
+          119.330415,
+          26.090265
+        ],
+        [
+          119.329718,
+          26.089818
+        ],
+        [
+          119.328989,
+          26.089446
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_dongerhuan",
+      "community_id": "c050",
+      "straight_distance_m": 1657,
+      "riding_distance_m": 2005,
+      "riding_duration_min": 11.1,
+      "detour_ratio": 1.2100181050090526,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.335,
+          26.092
+        ],
+        [
+          119.333827,
+          26.090474
+        ],
+        [
+          119.332494,
+          26.089053
+        ],
+        [
+          119.331162,
+          26.087632
+        ],
+        [
+          119.329989,
+          26.086106
+        ],
+        [
+          119.32904,
+          26.08443
+        ],
+        [
+          119.328251,
+          26.082649
+        ],
+        [
+          119.327462,
+          26.080868
+        ],
+        [
+          119.326514,
+          26.079193
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_dongerhuan",
+      "community_id": "c127",
+      "straight_distance_m": 3006,
+      "riding_distance_m": 5170,
+      "riding_duration_min": 30.5,
+      "detour_ratio": 1.7198935462408516,
+      "barrier_tag": "主干道高架绕行",
+      "route_polyline": [
+        [
+          119.335,
+          26.092
+        ],
+        [
+          119.335008,
+          26.088611
+        ],
+        [
+          119.33468,
+          26.085197
+        ],
+        [
+          119.334353,
+          26.081783
+        ],
+        [
+          119.334361,
+          26.078394
+        ],
+        [
+          119.334843,
+          26.075039
+        ],
+        [
+          119.33566,
+          26.071708
+        ],
+        [
+          119.336477,
+          26.068378
+        ],
+        [
+          119.336959,
+          26.065023
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_dongerhuan",
+      "community_id": "c031",
+      "straight_distance_m": 2706,
+      "riding_distance_m": 3166,
+      "riding_duration_min": 16.4,
+      "detour_ratio": 1.1699926090169992,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.335,
+          26.092
+        ],
+        [
+          119.331746,
+          26.092911
+        ],
+        [
+          119.328559,
+          26.094151
+        ],
+        [
+          119.325372,
+          26.09539
+        ],
+        [
+          119.322118,
+          26.096301
+        ],
+        [
+          119.318768,
+          26.096748
+        ],
+        [
+          119.315351,
+          26.096867
+        ],
+        [
+          119.311934,
+          26.096986
+        ],
+        [
+          119.308584,
+          26.097433
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_gaoxin",
+      "community_id": "c071",
+      "straight_distance_m": 1324,
+      "riding_distance_m": 1761,
+      "riding_duration_min": 10.0,
+      "detour_ratio": 1.3300604229607251,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.223,
+          26.035
+        ],
+        [
+          119.221524,
+          26.035704
+        ],
+        [
+          119.220108,
+          26.036559
+        ],
+        [
+          119.218691,
+          26.037413
+        ],
+        [
+          119.217216,
+          26.038117
+        ],
+        [
+          119.215656,
+          26.038607
+        ],
+        [
+          119.214037,
+          26.038947
+        ],
+        [
+          119.212418,
+          26.039287
+        ],
+        [
+          119.210858,
+          26.039777
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_gaoxin",
+      "community_id": "c072",
+      "straight_distance_m": 1485,
+      "riding_distance_m": 1678,
+      "riding_duration_min": 9.6,
+      "detour_ratio": 1.12996632996633,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.223,
+          26.035
+        ],
+        [
+          119.221363,
+          26.034225
+        ],
+        [
+          119.219637,
+          26.033606
+        ],
+        [
+          119.217912,
+          26.032987
+        ],
+        [
+          119.216274,
+          26.032212
+        ],
+        [
+          119.214761,
+          26.031215
+        ],
+        [
+          119.213337,
+          26.030061
+        ],
+        [
+          119.211912,
+          26.028908
+        ],
+        [
+          119.210399,
+          26.027911
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_gaoxin",
+      "community_id": "c074",
+      "straight_distance_m": 1736,
+      "riding_distance_m": 2101,
+      "riding_duration_min": 11.6,
+      "detour_ratio": 1.2102534562211982,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.223,
+          26.035
+        ],
+        [
+          119.221771,
+          26.033402
+        ],
+        [
+          119.220376,
+          26.031914
+        ],
+        [
+          119.21898,
+          26.030426
+        ],
+        [
+          119.217751,
+          26.028828
+        ],
+        [
+          119.216758,
+          26.027073
+        ],
+        [
+          119.215932,
+          26.025208
+        ],
+        [
+          119.215105,
+          26.023343
+        ],
+        [
+          119.214112,
+          26.021589
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_gaoxin",
+      "community_id": "c076",
+      "straight_distance_m": 3613,
+      "riding_distance_m": 4661,
+      "riding_duration_min": 23.2,
+      "detour_ratio": 1.2900636590091337,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.223,
+          26.035
+        ],
+        [
+          119.219833,
+          26.037956
+        ],
+        [
+          119.216936,
+          26.041245
+        ],
+        [
+          119.21404,
+          26.044534
+        ],
+        [
+          119.210873,
+          26.04749
+        ],
+        [
+          119.207324,
+          26.049973
+        ],
+        [
+          119.203504,
+          26.052123
+        ],
+        [
+          119.199684,
+          26.054273
+        ],
+        [
+          119.196135,
+          26.056756
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_gaoxin",
+      "community_id": "c131",
+      "straight_distance_m": 1987,
+      "riding_distance_m": 2643,
+      "riding_duration_min": 14.0,
+      "detour_ratio": 1.3301459486663312,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.223,
+          26.035
+        ],
+        [
+          119.222252,
+          26.032873
+        ],
+        [
+          119.221288,
+          26.030805
+        ],
+        [
+          119.220325,
+          26.028737
+        ],
+        [
+          119.219577,
+          26.026609
+        ],
+        [
+          119.219134,
+          26.024398
+        ],
+        [
+          119.218906,
+          26.022128
+        ],
+        [
+          119.218679,
+          26.019858
+        ],
+        [
+          119.218236,
+          26.017647
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_gaoxin",
+      "community_id": "c085",
+      "straight_distance_m": 2323,
+      "riding_distance_m": 2718,
+      "riding_duration_min": 14.4,
+      "detour_ratio": 1.1700387430047352,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.223,
+          26.035
+        ],
+        [
+          119.222623,
+          26.032408
+        ],
+        [
+          119.221988,
+          26.029834
+        ],
+        [
+          119.221352,
+          26.027261
+        ],
+        [
+          119.220976,
+          26.024669
+        ],
+        [
+          119.220965,
+          26.022049
+        ],
+        [
+          119.221214,
+          26.01941
+        ],
+        [
+          119.221463,
+          26.016772
+        ],
+        [
+          119.221453,
+          26.014152
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_gaoxin",
+      "community_id": "c086",
+      "straight_distance_m": 2437,
+      "riding_distance_m": 2949,
+      "riding_duration_min": 15.4,
+      "detour_ratio": 1.2100943783340172,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.223,
+          26.035
+        ],
+        [
+          119.22114,
+          26.037206
+        ],
+        [
+          119.219485,
+          26.03961
+        ],
+        [
+          119.217831,
+          26.042015
+        ],
+        [
+          119.215971,
+          26.044221
+        ],
+        [
+          119.21382,
+          26.046145
+        ],
+        [
+          119.211465,
+          26.047869
+        ],
+        [
+          119.209109,
+          26.049593
+        ],
+        [
+          119.206959,
+          26.051517
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_gaoxin",
+      "community_id": "c091",
+      "straight_distance_m": 1775,
+      "riding_distance_m": 2077,
+      "riding_duration_min": 11.4,
+      "detour_ratio": 1.1701408450704225,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.223,
+          26.035
+        ],
+        [
+          119.222407,
+          26.036937
+        ],
+        [
+          119.222002,
+          26.038946
+        ],
+        [
+          119.221597,
+          26.040955
+        ],
+        [
+          119.221004,
+          26.042892
+        ],
+        [
+          119.220146,
+          26.044727
+        ],
+        [
+          119.2191,
+          26.046489
+        ],
+        [
+          119.218055,
+          26.048252
+        ],
+        [
+          119.217197,
+          26.050087
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_gaoxin",
+      "community_id": "c073",
+      "straight_distance_m": 1459,
+      "riding_distance_m": 1707,
+      "riding_duration_min": 9.8,
+      "detour_ratio": 1.1699794379712132,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.223,
+          26.035
+        ],
+        [
+          119.221243,
+          26.03548
+        ],
+        [
+          119.219522,
+          26.036138
+        ],
+        [
+          119.217801,
+          26.036796
+        ],
+        [
+          119.216045,
+          26.037276
+        ],
+        [
+          119.214238,
+          26.037506
+        ],
+        [
+          119.212396,
+          26.037559
+        ],
+        [
+          119.210554,
+          26.037612
+        ],
+        [
+          119.208748,
+          26.037842
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_gaoxin",
+      "community_id": "c077",
+      "straight_distance_m": 2913,
+      "riding_distance_m": 3874,
+      "riding_duration_min": 19.6,
+      "detour_ratio": 1.3299004462753174,
+      "barrier_tag": "直达顺畅",
+      "route_polyline": [
+        [
+          119.223,
+          26.035
+        ],
+        [
+          119.220127,
+          26.037067
+        ],
+        [
+          119.217439,
+          26.039432
+        ],
+        [
+          119.21475,
+          26.041798
+        ],
+        [
+          119.211877,
+          26.043865
+        ],
+        [
+          119.208743,
+          26.045509
+        ],
+        [
+          119.205425,
+          26.046855
+        ],
+        [
+          119.202107,
+          26.048201
+        ],
+        [
+          119.198973,
+          26.049846
+        ]
+      ],
+      "source": "demo_estimate"
+    },
+    {
+      "site_id": "site_gaoxin",
+      "community_id": "c013",
+      "straight_distance_m": 2377,
+      "riding_distance_m": 4458,
+      "riding_duration_min": 31.3,
+      "detour_ratio": 1.875473285654186,
+      "barrier_tag": "跨乌龙江·浦上大桥",
+      "route_polyline": [
+        [
+          119.223,
+          26.035
+        ],
+        [
+          119.223895,
+          26.03343
+        ],
+        [
+          119.22464,
+          26.03176
+        ],
+        [
+          119.225385,
+          26.03009
+        ],
+        [
+          119.22628,
+          26.02852
+        ],
+        [
+          119.227385,
+          26.02709
+        ],
+        [
+          119.22864,
+          26.02576
+        ],
+        [
+          119.229895,
+          26.02443
+        ],
+        [
+          119.231,
+          26.023
+        ],
+        [
+          119.232683,
+          26.02588
+        ],
+        [
+          119.234662,
+          26.028614
+        ],
+        [
+          119.236641,
+          26.031347
+        ],
+        [
+          119.238324,
+          26.034228
+        ],
+        [
+          119.239587,
+          26.037315
+        ],
+        [
+          119.240553,
+          26.040548
+        ],
+        [
+          119.24152,
+          26.043782
+        ],
+        [
+          119.242783,
+          26.046869
+        ]
+      ],
+      "source": "demo_estimate"
+    }
+  ],
+  "existing_brand_stores": [
+    {
+      "name": "存量仓·金山南",
+      "lng": 119.26,
+      "lat": 26.011
+    },
+    {
+      "name": "存量仓·鼓楼",
+      "lng": 119.293,
+      "lat": 26.09
+    },
+    {
+      "name": "存量仓·鼓山",
+      "lng": 119.387,
+      "lat": 26.087
+    }
+  ],
+  "competitors": [
+    {
+      "name": "朴朴超市（模拟参考点）",
+      "lng": 119.269,
+      "lat": 26.037
+    },
+    {
+      "name": "永辉生活（模拟参考点）",
+      "lng": 119.266,
+      "lat": 26.041
+    },
+    {
+      "name": "小象超市（模拟参考点）",
+      "lng": 119.256,
+      "lat": 26.042
+    },
+    {
+      "name": "金山菜市场（模拟参考点）",
+      "lng": 119.261,
+      "lat": 26.048
+    },
+    {
+      "name": "永辉绿标店（模拟参考点）",
+      "lng": 119.276,
+      "lat": 26.038
+    },
+    {
+      "name": "朴朴超市（模拟参考点）",
+      "lng": 119.291,
+      "lat": 26.059
+    },
+    {
+      "name": "永辉生活（模拟参考点）",
+      "lng": 119.303,
+      "lat": 26.065
+    },
+    {
+      "name": "小象超市（模拟参考点）",
+      "lng": 119.298,
+      "lat": 26.071
+    },
+    {
+      "name": "台江菜市场（模拟参考点）",
+      "lng": 119.308,
+      "lat": 26.06
+    },
+    {
+      "name": "永辉超市（模拟参考点）",
+      "lng": 119.284,
+      "lat": 26.061
+    },
+    {
+      "name": "永辉生活（模拟参考点）",
+      "lng": 119.339,
+      "lat": 26.094
+    },
+    {
+      "name": "晋安菜市场（模拟参考点）",
+      "lng": 119.351,
+      "lat": 26.091
+    },
+    {
+      "name": "高新区菜市场（模拟参考点）",
+      "lng": 119.211,
+      "lat": 26.024
+    }
+  ],
+  "weather": {
+    "weather": "多云",
+    "temperature": 27,
+    "windpower": "3",
+    "extreme_warning": false,
+    "source": "demo_snapshot"
+  }
+}
